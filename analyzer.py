@@ -51,7 +51,7 @@ def extract(client, url, name):
     text = norm(page.markdown_content)
     if not all(word in text for word in norm(name).split()):
         return []  # page is about a different business
-    data = json.loads(page.json_content or "{}")
+    data = page.json_content if isinstance(page.json_content, dict) else json.loads(page.json_content or "{}")
     reviews = []
     for r in data.get("reviews", []):
         quote = norm(r.get("quote"))
