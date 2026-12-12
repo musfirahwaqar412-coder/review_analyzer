@@ -25,7 +25,7 @@ KEYWORDS = {
 SCHEMA = {"type": "object", "properties": {"reviews": {"type": "array", "items": {
     "type": "object", "properties": {
         "quote": {"type": "string"},
-        "rating": {"type": ["number", "null"]},
+        "rating": {"type": "number"},
         "sentiment": {"type": "string", "enum": ["positive", "mixed", "negative"]},
         "topics": {"type": "array", "items": {"type": "string", "enum": list(FIXES)}},
     }, "required": ["quote", "sentiment", "topics"]}}}, "required": ["reviews"]}
