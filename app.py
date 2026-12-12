@@ -28,7 +28,7 @@ if st.button("Analyze reviews", type="primary"):
                     reviews += got
                     st.write(f"{len(got)} reviews: {url}")
                 except Exception as e:
-                   st.write(f"Skipped {url}: {getattr(getattr(e, 'response', None), 'body', e)}") ({type(e).__name__})")
+                   st.write(f"Skipped {url}: {getattr(getattr(e, 'response', None), 'body', e)}") 
             status.update(label="Collection finished", state="complete")
     st.session_state.result = (name or "Restaurant", analyzer.dedupe(reviews))
 
