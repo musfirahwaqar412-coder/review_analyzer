@@ -57,3 +57,8 @@ if "result" in st.session_state:
         st.write(", ".join(f"{t} ({n})" for t, n in strengths[:3]))
     st.download_button("Download report", analyzer.to_markdown(title, reviews, problems),
                        "report.md")
+    st.header("Negative reviews to read")
+    for r in reviews:
+        if r["sentiment"] == "negative":
+            st.text(r["quote"])
+            st.caption(r["url"])
